@@ -38,7 +38,18 @@ Designers and developers building location-based games, especially family-friend
 - Synthetic quest content for examples (no real player data or private places)
 - A backend for kit access and durable leaderboards if running gated or scored quests (see the [PocketBase Cookbook](https://github.com/ZQM-Labs/pocketbase-cookbook))
 
-## Patterns
+## Quickstart
+
+Run the implemented checkpoint example tests:
+
+```sh
+cd examples/01-checkpoint-quest
+npm test
+```
+
+The implementation has no third-party dependencies. See the [checkpoint recipe](examples/01-checkpoint-quest/README.md) for browser integration, result statuses, limitations, and safety guidance.
+
+## Examples / Patterns
 
 ### 01 — Checkpoint quest (implemented)
 
@@ -55,17 +66,6 @@ Purchase-to-unlock flow with server-side authorization boundaries and replay-saf
 ### 04 — Seasonal leaderboard (planned)
 
 Season windows, server-side score validation, closing behavior, and privacy-aware rankings.
-
-## Quickstart
-
-Run the implemented checkpoint example tests:
-
-```sh
-cd examples/01-checkpoint-quest
-npm test
-```
-
-The implementation has no third-party dependencies. See the [checkpoint recipe](examples/01-checkpoint-quest/README.md) for browser integration, result statuses, limitations, and safety guidance.
 
 ## Repository layout
 
@@ -101,12 +101,6 @@ location-games-cookbook/
 3. Add a seasonal leaderboard example with server-side score validation, close times, and privacy controls.
 4. Expand CI to validate Markdown links and every new executable pattern as the cookbook grows.
 
-## Contributing
-
-Contributions should include a runnable example or a clearly scoped design recipe, exact test commands, synthetic data, known limitations, and a short safety/privacy review. Keep changes focused and avoid presenting planned patterns as implemented.
-
-Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
-
 ## Validation
 
 The `examples.yml` workflow runs Node.js 20 tests for the dependency-free checkpoint example. The tests cover great-circle distance/checkpoint decisions, freshness and future-timestamp rejection, accuracy thresholds, malformed input/configuration, and antimeridian handling. They do not test browser geolocation permissions, real device accuracy, indoor positioning, venue conditions, player behavior, or server-side authorization. The recipe's 0,0 target and fixture positions are synthetic; a passing test does not establish field readiness.
@@ -137,6 +131,12 @@ The implementation performs local distance/freshness checks and has no network d
 ## Maintenance
 
 Maintained independently by ZQM Labs. The example uses dependency-free JavaScript and Node.js 20 for tests. Revalidate coordinate range handling, timestamp freshness, distance calculations, and field thresholds whenever the helper changes. Do not promote planned kit-gating or leaderboard patterns without their own implementation and validation evidence.
+
+## Contributing
+
+Contributions should include a runnable example or a clearly scoped design recipe, exact test commands, synthetic data, known limitations, and a short safety/privacy review. Keep changes focused and avoid presenting planned patterns as implemented.
+
+Report security issues to <zqmcomputing@gmail.com> — please do not open a public issue for those.
 
 ## License
 
